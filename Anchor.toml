@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-solstake = "3F88HRKfjiDLjUrbY11ZuQjxnb161J62c1mYNNxYRTsa"
+solstake = "DavPb8xssP9AcbaJkQRBFnU132oX1t5nevLxqJXQpCAJ"
 
 [registry]
 url = "https://api.apr.dev"

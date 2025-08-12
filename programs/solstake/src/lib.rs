@@ -10,7 +10,7 @@ pub mod solstake {
     pub fn initialize_pool(ctx: Context<InitializePool>) -> Result<()> {
         let pool = &mut ctx.accounts.pool;
         pool.total_staked = 0;
-        pool.interest_rate = 500; // 5% APY in basis points
+        pool.interest_rate = 500; 
         msg!("Pool initialized with 5% APY");
         Ok(())
     }
@@ -32,7 +32,7 @@ pub mod solstake {
         )?;
 
         user_stake.user = ctx.accounts.user.key();
-        user_stake.amount_staked = amount; // Start with the staked amount, not add to it
+        user_stake.amount_staked = amount; 
         user_stake.stake_time = clock.unix_timestamp;
         pool.total_staked += amount;
 
@@ -45,7 +45,7 @@ pub mod solstake {
         let pool = &mut ctx.accounts.pool;
         let clock = Clock::get()?;
 
-        // Calculate existing interest before adding more stake
+        
         let time_staked = clock.unix_timestamp - user_stake.stake_time;
         let interest_earned = calculate_simple_interest(
             user_stake.amount_staked,
@@ -64,9 +64,9 @@ pub mod solstake {
             amount,
         )?;
 
-        // Add interest to existing stake, then add new amount
+        
         user_stake.amount_staked = user_stake.amount_staked + interest_earned + amount;
-        user_stake.stake_time = clock.unix_timestamp; // Reset stake time
+        user_stake.stake_time = clock.unix_timestamp; 
         pool.total_staked += amount;
 
         msg!("Added {} SOL to stake (with {} interest)", 
@@ -153,7 +153,7 @@ fn calculate_simple_interest(principal: u64, rate: u64, time_seconds: u64) -> u6
     principal
         .saturating_mul(rate)
         .saturating_mul(time_seconds)
-        .saturating_div(10000) // Changed from 100 to 10000 for basis points
+        .saturating_div(10000) 
         .saturating_div(seconds_per_year)
 }
 
@@ -179,7 +179,7 @@ pub struct InitializePool<'info> {
     #[account(
         init,
         payer = authority,
-        space = 8 + 16, // 8 for discriminator + 16 for data
+        space = 8 + 16, 
         seeds = [b"pool"],
         bump
     )]
@@ -203,7 +203,7 @@ pub struct StakeSol<'info> {
     #[account(
         init,
         payer = user,
-        space = 8 + 32 + 8 + 8, // 8 discriminator + 32 Pubkey + 8 u64 + 8 i64 = 56 bytes
+        space = 8 + 32 + 8 + 8, 
         seeds = [b"stake", user.key().as_ref()],
         bump
     )]
@@ -269,7 +269,7 @@ pub struct AdminFundVault<'info> {
     pub vault: AccountInfo<'info>,
     
     #[account(mut)]
-    pub admin: Signer<'info>, // Anyone can be "admin" for learning
+    pub admin: Signer<'info>,
     pub system_program: Program<'info, System>,
 }
 
